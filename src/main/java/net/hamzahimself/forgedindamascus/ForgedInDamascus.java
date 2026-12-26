@@ -1,6 +1,7 @@
 package net.hamzahimself.forgedindamascus;
 
 import net.neoforged.fml.ModList;
+import net.hamzahimself.forgedindamascus.compat.tinkers.TinkersFluids;
 import net.hamzahimself.forgedindamascus.items.ModSpears;
 import net.hamzahimself.forgedindamascus.loot.ModLootTableModifiers;
 import net.hamzahimself.forgedindamascus.data.ModDataComponents;
@@ -27,6 +28,9 @@ public class ForgedInDamascus {
         Moditems.register(modEventBus);
         if (ModList.get().isLoaded("vanillabackport")) {
             ModSpears.register();
+        }
+        if (ModList.get().isLoaded("tconstruct")) {
+            TinkersFluids.register(modEventBus);
         }
         ModCreativeModeTabs.register(modEventBus);
         ModBlockEntities.register(modEventBus);

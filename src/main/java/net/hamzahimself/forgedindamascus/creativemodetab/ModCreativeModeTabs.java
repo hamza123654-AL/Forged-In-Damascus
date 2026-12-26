@@ -2,12 +2,14 @@ package net.hamzahimself.forgedindamascus.creativemodetab;
 
 import net.hamzahimself.forgedindamascus.ForgedInDamascus;
 import net.hamzahimself.forgedindamascus.blocks.ModBlocks;
+import net.hamzahimself.forgedindamascus.compat.tinkers.TinkersFluids;
 import net.hamzahimself.forgedindamascus.items.Moditems;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.function.Supplier;
@@ -91,6 +93,11 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.FORGE_FURNACE);
                         output.accept(ModBlocks.PIGGY_BANK);
                         output.accept(ModBlocks.COKE_KILN);
+                        //tinkers
+                        if (ModList.get().isLoaded("tconstruct")) {
+                            output.accept(TinkersFluids.DAMASCUS_STEEL.bucket.get());
+                            output.accept(TinkersFluids.CAST_IRON.bucket.get());
+                        }
                     })
                     .build());
 

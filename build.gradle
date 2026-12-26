@@ -131,6 +131,8 @@ repositories {
 }
 
 dependencies {
+    // mystical agriculture 8.0.29, optional
+compileOnly "maven.modrinth:C95ReXie:4Wc9oVPI"
     // vanillabackport 1.2, optional (spears)
     compileOnly "maven.modrinth:6xwxDTgf:65ke2Krk"
 

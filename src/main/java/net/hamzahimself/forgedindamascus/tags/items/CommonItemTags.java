@@ -10,6 +10,10 @@ public class CommonItemTags {
     public static final TagKey<Item> INGOT_DAMASCUS_STEEL = createCItemTag("ingots/damascus_steel");
     public static final TagKey<Item> INGOT_PIG_IRON = createCItemTag("ingots/pig_iron");
     public static final TagKey<Item> INGOT_CAST_IRON = createCItemTag("ingots/cast_iron");
+    public static final TagKey<Item> STORAGE_BLOCKS_DAMASCUS_STEEL = createCItemTag("storage_blocks/damascus_steel");
+    public static final TagKey<Item> STORAGE_BLOCKS_CAST_IRON = createCItemTag("storage_blocks/cast_iron");
+    public static final TagKey<Item> STORAGE_BLOCKS_PIG_IRON = createCItemTag("storage_blocks/pig_iron");
+    public static final TagKey<Item> STORAGE_BLOCKS = createCItemTag("storage_blocks");
     public static final TagKey<Item> INGOTS = createCItemTag("ingots");
     public static final TagKey<Item> NUGGETS = createCItemTag("nuggets");
     public static final TagKey<Item> NUGGETS_CAST_IRON = createCItemTag("nuggets/cast_iron");

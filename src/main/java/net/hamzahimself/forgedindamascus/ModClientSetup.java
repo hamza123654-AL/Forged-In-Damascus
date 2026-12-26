@@ -14,6 +14,10 @@ import net.hamzahimself.forgedindamascus.client.CokeKilnScreen;
 import net.hamzahimself.forgedindamascus.client.ForgeFurnaceScreen;
 import net.hamzahimself.forgedindamascus.menu.ModMenuTypes;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.hamzahimself.forgedindamascus.compat.tinkers.TinkersClient;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
@@ -42,6 +46,20 @@ public class ModClientSetup {
             ItemProperties.register(Moditems.FLAMING_DAMASCUS_STEEL_PICKAXE.get(), ACTIVE,
                     (stack, level, entity, seed) -> FlamingDamascusSteelPickaxeItem.isSmelting(stack) ? 1 : 0);
         });
+    }
+
+    @SubscribeEvent
+    public static void registerFluidLooks(RegisterClientExtensionsEvent event) {
+        if (ModList.get().isLoaded("tconstruct")) {
+            TinkersClient.registerFluids(event);
+        }
+    }
+
+    @SubscribeEvent
+    public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
+        if (ModList.get().isLoaded("tconstruct")) {
+            TinkersClient.registerBucketColors(event);
+        }
     }
 
     @SubscribeEvent

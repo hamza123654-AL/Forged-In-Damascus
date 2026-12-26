@@ -2,6 +2,7 @@ package net.hamzahimself.forgedindamascus.datagen;
 
 import java.util.concurrent.CompletableFuture;
 import net.hamzahimself.forgedindamascus.ForgedInDamascus;
+import net.hamzahimself.forgedindamascus.blocks.ModBlocks;
 import net.hamzahimself.forgedindamascus.items.Moditems;
 import net.hamzahimself.forgedindamascus.tags.items.CommonItemTags;
 import net.hamzahimself.forgedindamascus.tags.items.ModItemTags;
@@ -34,6 +35,14 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(CommonItemTags.NUGGETS_PIG_IRON).add(Moditems.PIGIRONNUGGET.get());
         tag(CommonItemTags.NUGGETS_CAST_IRON).add(Moditems.CASTIRONNUGGET.get());
         tag(CommonItemTags.NUGGETS_DAMASCUS_STEEL).add(Moditems.DAMASCUSSTEELNUGGET.get());
+
+        tag(CommonItemTags.STORAGE_BLOCKS_DAMASCUS_STEEL).add(ModBlocks.DAMASCUS_STEEL_BLOCK.get().asItem());
+        tag(CommonItemTags.STORAGE_BLOCKS_CAST_IRON).add(ModBlocks.CAST_IRON_BLOCK.get().asItem());
+        tag(CommonItemTags.STORAGE_BLOCKS_PIG_IRON).add(ModBlocks.PIG_IRON_BLOCK.get().asItem());
+        tag(CommonItemTags.STORAGE_BLOCKS)
+                .addTag(CommonItemTags.STORAGE_BLOCKS_DAMASCUS_STEEL)
+                .addTag(CommonItemTags.STORAGE_BLOCKS_CAST_IRON)
+                .addTag(CommonItemTags.STORAGE_BLOCKS_PIG_IRON);
 
         tag(CommonItemTags.INGOTS)
                 .add(Moditems.PIGIRONINGOT.get())

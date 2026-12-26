@@ -113,5 +113,17 @@
   "forgedindamascus.configuration.sponge_ball": "Sponge Ball",
   "forgedindamascus.configuration.sponge_ball.absorption_radius": "Absorption Radius",
   "forgedindamascus.configuration.sponge_ball.max_absorbed_water": "Max Absorbed Water",
-  "upgrade.forgedindamascus.damascus_steel_upgrade": "Damascus Steel Upgrade"
+  "upgrade.forgedindamascus.damascus_steel_upgrade": "Damascus Steel Upgrade",
+  "material.forgedindamascus.damascus_steel": "Damascus Steel",
+  "material.forgedindamascus.damascus_steel.flavor": "Every fold leaves its mark.",
+  "fluid_type.forgedindamascus.molten_damascus_steel": "Molten Damascus Steel",
+  "block.forgedindamascus.molten_damascus_steel": "Molten Damascus Steel",
+  "item.forgedindamascus.molten_damascus_steel_bucket": "Molten Damascus Steel Bucket",
+  "material.forgedindamascus.cast_iron": "Cast Iron",
+  "material.forgedindamascus.cast_iron.flavor": "Hard, heavy, and it remembers breakfast.",
+  "fluid_type.forgedindamascus.molten_cast_iron": "Molten Cast Iron",
+  "block.forgedindamascus.molten_cast_iron": "Molten Cast Iron",
+  "item.forgedindamascus.molten_cast_iron_bucket": "Molten Cast Iron Bucket",
+  "crop.forgedindamascus.cast_iron": "Cast Iron",
+  "crop.forgedindamascus.damascus_steel": "Damascus Steel"
 }

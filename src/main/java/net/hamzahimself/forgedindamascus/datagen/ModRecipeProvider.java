@@ -1,7 +1,6 @@
 package net.hamzahimself.forgedindamascus.datagen;
 
 import java.util.concurrent.CompletableFuture;
-import net.hamzahimself.forgedindamascus.ForgedInDamascus;
 import net.hamzahimself.forgedindamascus.blocks.ModBlocks;
 import net.hamzahimself.forgedindamascus.items.Moditems;
 import net.hamzahimself.forgedindamascus.tags.items.ModItemTags;

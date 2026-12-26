@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "forgedindamascus:molten_cast_iron",
+      "required": false
+    },
+    {
+      "id": "forgedindamascus:flowing_molten_cast_iron",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "forgedindamascus:molten_damascus_steel",
+      "required": false
+    },
+    {
+      "id": "forgedindamascus:flowing_molten_damascus_steel",
+      "required": false
+    }
+  ]
+}
