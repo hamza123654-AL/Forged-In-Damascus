@@ -19,10 +19,10 @@ public class ModDataComponents {
                     .networkSynchronized(ByteBufCodecs.VAR_INT)
                     .build());
 
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> FLAMING_SWORD_OVERHEAT_TICKS =
-            COMPONENTS.register("flaming_sword_overheat_ticks", () -> DataComponentType.<Integer>builder()
-                    .persistent(Codec.INT)
-                    .networkSynchronized(ByteBufCodecs.VAR_INT)
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Long>> FLAMING_SWORD_OVERHEAT_TICKS =
+            COMPONENTS.register("flaming_sword_overheat_ticks", () -> DataComponentType.<Long>builder()
+                    .persistent(Codec.LONG)
+                    .networkSynchronized(ByteBufCodecs.VAR_LONG)
                     .build());
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> FLAMING_PICKAXE_SMELTING =

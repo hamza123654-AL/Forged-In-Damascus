@@ -1,17 +1,22 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "category": "misc",
   "group": "Damascus Recipes",
-  "ingredients": [
-    {
+  "key": {
+    "A": {
       "item": "forgedindamascus:aquatic_cube"
     },
-    {
+    "S": {
       "item": "minecraft:sponge"
     }
+  },
+  "pattern": [
+    " S ",
+    "SAS",
+    " S "
   ],
   "result": {
-    "count": 1,
+    "count": 4,
     "id": "forgedindamascus:sponge_ball"
   }
 }

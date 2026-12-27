@@ -1,6 +1,9 @@
 package net.hamzahimself.forgedindamascus.datagen;
 
 import java.util.concurrent.CompletableFuture;
+
+import com.blackgear.vanillabackport.common.registries.items.ModItems;
+
 import net.hamzahimself.forgedindamascus.blocks.ModBlocks;
 import net.hamzahimself.forgedindamascus.items.Moditems;
 import net.hamzahimself.forgedindamascus.tags.items.ModItemTags;
@@ -240,9 +243,12 @@ public class ModRecipeProvider extends RecipeProvider {
                 .group("Damascus Recipes")
                 .save(output , "aquatic_cube");
 
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Moditems.SPONGE_BALL.get(), 1)
-                .requires(Moditems.AQUATIC_CUBE,1)
-                .requires(Items.SPONGE,1)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Moditems.SPONGE_BALL.get(), 4)
+                .pattern(" S ")
+                .pattern("SAS")
+                .pattern(" S ")
+                .define('S', Ingredient.of(Items.SPONGE))
+                .define('A', Ingredient.of(Moditems.AQUATIC_CUBE.get()))
                 .unlockedBy(getHasName(Blocks.SPONGE), has(Blocks.SPONGE))
                 .group("Damascus Recipes")
                 .save(output , "spongeball");
@@ -263,11 +269,11 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("SDS")
                 .define('S', Ingredient.of(Blocks.STONE))
                 .define('T', Ingredient.of(Blocks.DIRT))
-                .define('A', Ingredient.of(Items.EMERALD))
-                .define('D', Ingredient.of(Items.DIAMOND))
-                .define('G', Ingredient.of(Items.GOLD_INGOT))
-                .define('I', Ingredient.of(Items.IRON_INGOT))
-                .define('R', Ingredient.of(Items.REDSTONE))
+                .define('A', Ingredient.of(Blocks.EMERALD_BLOCK))
+                .define('D', Ingredient.of(Blocks.DIAMOND_BLOCK))
+                .define('G', Ingredient.of(Blocks.GOLD_BLOCK))
+                .define('I', Ingredient.of(Blocks.IRON_BLOCK))
+                .define('R', Ingredient.of(Blocks.REDSTONE_BLOCK))
                 .unlockedBy(getHasName(Items.EMERALD), has(Items.EMERALD))
                 .group("Damascus Recipes")
                 .save(output , "earth_cube");

@@ -24,7 +24,7 @@ public class ModGlobalLootModifierProvider extends GlobalLootModifierProvider {
         add("ancient_city_smithing_template", new AddItemLootModifier(
                 new LootItemCondition[]{
                         LootTableIdCondition.builder(ResourceLocation.withDefaultNamespace("chests/ancient_city")).build(),
-                        LootItemRandomChanceCondition.randomChance(0.05f).build()
+                        LootItemRandomChanceCondition.randomChance(0.15f).build()
                 },
                 Moditems.DAMASCUS_STEEL_UPGRADE_TEMPLATE.get(),
                 1));

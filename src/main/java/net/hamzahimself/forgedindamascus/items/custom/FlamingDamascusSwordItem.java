@@ -56,7 +56,7 @@ public class FlamingDamascusSwordItem extends ModSwordItem {
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
                 ModSounds.FLAMING_SWORD_OVERHEATED.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
 
-        activateOverheat(itemstack);
+        activateOverheat(itemstack, level);
 
         return InteractionResultHolder.sidedSuccess(itemstack, level.isClientSide());
     }
@@ -66,19 +66,15 @@ public class FlamingDamascusSwordItem extends ModSwordItem {
         if (level.isClientSide()) {
             return;
         }
-        int ticksLeft = itemstack.getOrDefault(ModDataComponents.FLAMING_SWORD_OVERHEAT_TICKS.get(), 0);
-        if (ticksLeft <= 0) {
+        // only touch the stack once it ends, constant edits cancel Better Combat swings
+        Long end = itemstack.get(ModDataComponents.FLAMING_SWORD_OVERHEAT_TICKS.get());
+        if (end == null || level.getGameTime() < end) {
             return;
         }
 
-        ticksLeft--;
-        if (ticksLeft <= 0) {
-            deactivateOverheat(itemstack);
-            if (entity instanceof Player player) {
-                player.getCooldowns().addCooldown(this, Config.FLAMING_SWORD_COOLDOWN_TICKS.get());
-            }
-        } else {
-            itemstack.set(ModDataComponents.FLAMING_SWORD_OVERHEAT_TICKS.get(), ticksLeft);
+        deactivateOverheat(itemstack);
+        if (entity instanceof Player player) {
+            player.getCooldowns().addCooldown(this, Config.FLAMING_SWORD_COOLDOWN_TICKS.get());
         }
     }
 
@@ -88,11 +84,12 @@ public class FlamingDamascusSwordItem extends ModSwordItem {
     }
 
     public static boolean isOverheated(ItemStack itemstack) {
-        return itemstack.getOrDefault(ModDataComponents.FLAMING_SWORD_OVERHEAT_TICKS.get(), 0) > 0;
+        return itemstack.has(ModDataComponents.FLAMING_SWORD_OVERHEAT_TICKS.get());
     }
 
-    private static void activateOverheat(ItemStack itemstack) {
-        itemstack.set(ModDataComponents.FLAMING_SWORD_OVERHEAT_TICKS.get(), Config.FLAMING_SWORD_OVERHEAT_DURATION_TICKS.get());
+    private static void activateOverheat(ItemStack itemstack, Level level) {
+        itemstack.set(ModDataComponents.FLAMING_SWORD_OVERHEAT_TICKS.get(),
+                level.getGameTime() + Config.FLAMING_SWORD_OVERHEAT_DURATION_TICKS.get());
 
         AttributeModifier damageBonus = new AttributeModifier(
                 OVERHEAT_DAMAGE_ID, Config.FLAMING_SWORD_OVERHEAT_DAMAGE_BONUS.get(), AttributeModifier.Operation.ADD_VALUE);
