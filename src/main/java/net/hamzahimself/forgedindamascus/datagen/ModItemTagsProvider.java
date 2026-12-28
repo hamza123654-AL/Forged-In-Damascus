@@ -55,6 +55,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 
         tag(ItemTags.SWORDS)
                 .add(Moditems.FLAMING_DAMASCUS_STEEL_SWORD.get())
+                .add(Moditems.ENDER_DAMASCUS_STEEL_SWORD.get())
                 .add(Moditems.DAMASCUS_STEEL_SWORD.get())
                 .add(Moditems.STAR_DAMASCUS_STEEL_SWORD.get());
 
@@ -82,6 +83,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(Moditems.DAMASCUS_STEEL_SWORD.get())
                 .add(Moditems.STAR_DAMASCUS_STEEL_SWORD.get())
                 .add(Moditems.FLAMING_DAMASCUS_STEEL_SWORD.get())
+                .add(Moditems.ENDER_DAMASCUS_STEEL_SWORD.get())
                 .addOptional(Moditems.DAMASCUS_STEEL_SPEAR.getId())
                 .addOptional(Moditems.EXPLOSIVE_DAMASCUS_STEEL_SPEAR.getId())
                 .addOptional(Moditems.AQUATIC_DAMASCUS_STEEL_SPEAR.getId());

@@ -28,6 +28,7 @@ public class ModCreativeModeTabs {
                         output.accept(Moditems.DAMASCUS_STEEL_SWORD);
                         output.accept(Moditems.STAR_DAMASCUS_STEEL_SWORD);
                         output.accept(Moditems.FLAMING_DAMASCUS_STEEL_SWORD);
+                        output.accept(Moditems.ENDER_DAMASCUS_STEEL_SWORD);
                         if (Moditems.DAMASCUS_STEEL_SPEAR.isBound()) {
                             output.accept(Moditems.DAMASCUS_STEEL_SPEAR);
                         }

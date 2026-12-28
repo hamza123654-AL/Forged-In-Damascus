@@ -200,7 +200,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .group("Damascus Recipes")
                 .save(output , "flaming_cube");
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Moditems.MOLOTOV_COCKTAIL.get(),4)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Moditems.MOLOTOV_COCKTAIL.get(),8)
                 .pattern(" B ")
                 .pattern("BFB")
                 .pattern(" B ")
@@ -221,7 +221,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .group("Damascus Recipes")
                 .save(output , "high_explosive_cube");
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Moditems.DYNAMITE.get(),4)
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Moditems.DYNAMITE.get(),8)
                 .pattern(" P ")
                 .pattern("PHP")
                 .pattern(" P ")
@@ -282,9 +282,9 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("SPS")
                 .pattern("PEP")
                 .pattern("SPS")
-                .define('S', Ingredient.of(Blocks.END_STONE))
+                .define('S',Tags.Items.END_STONES)
                 .define('P', Ingredient.of(Blocks.PURPUR_BLOCK))
-                .define('E', Ingredient.of(Items.ENDER_PEARL))
+                .define('E', Ingredient.of(Blocks.CHORUS_FLOWER))
                 .unlockedBy(getHasName(Blocks.END_STONE), has(Blocks.END_STONE))
                 .group("Damascus Recipes")
                 .save(output , "ender_cube");

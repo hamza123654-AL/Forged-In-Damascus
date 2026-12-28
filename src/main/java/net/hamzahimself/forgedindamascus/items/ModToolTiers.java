@@ -19,6 +19,7 @@ public class ModToolTiers {
     public static final Tier DAMASCUS_STEEL = tier("damascus_steel", 4062, 14f, 6.0f);
     public static final Tier STAR_DAMASCUS_STEEL = tier("star_damascus_steel", 8124, 12f, 12.0f);
     public static final Tier FLAMING_DAMASCUS_STEEL = tier("flaming_damascus_steel", 8124, 12f, 10.0f);
+    public static final Tier ENDER_DAMASCUS_STEEL = tier("ender_damascus_steel", 8124, 12f, 10.0f);
     public static final Tier EXPLOSIVE_DAMASCUS_STEEL = tier("explosive_damascus_steel", 8124, 12f, 10.0f);
     public static final Tier AQUATIC_DAMASCUS_STEEL = tier("aquatic_damascus_steel", 8124, 12f, 10.0f);
     public static final Tier EARTH_DAMASCUS_STEEL = tier("earth_damascus_steel", 12186, 16f, 6.0f);

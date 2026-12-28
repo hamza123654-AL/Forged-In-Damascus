@@ -1,5 +1,6 @@
 package net.hamzahimself.forgedindamascus.items;
 
+import net.hamzahimself.forgedindamascus.items.custom.EnderDamascusSwordItem;
 import net.minecraft.resources.ResourceLocation;
 import net.hamzahimself.forgedindamascus.items.custom.DynamiteItem;
 import net.hamzahimself.forgedindamascus.items.custom.MolotovCocktailItem;
@@ -112,6 +113,11 @@ public class Moditems {
     public static final DeferredItem<FlamingDamascusSwordItem> FLAMING_DAMASCUS_STEEL_SWORD = ITEMS.register("flaming_damascus_sword",
             () -> new FlamingDamascusSwordItem(ModToolTiers.FLAMING_DAMASCUS_STEEL, new Item.Properties()
                     .attributes(SwordItem.createAttributes(ModToolTiers.FLAMING_DAMASCUS_STEEL, 7, -2.2f))
+                    .fireResistant().rarity(Rarity.EPIC)));
+
+    public static final DeferredItem<EnderDamascusSwordItem> ENDER_DAMASCUS_STEEL_SWORD = ITEMS.register("ender_damascus_sword",
+            () -> new EnderDamascusSwordItem(ModToolTiers.ENDER_DAMASCUS_STEEL, new Item.Properties()
+                    .attributes(SwordItem.createAttributes(ModToolTiers.ENDER_DAMASCUS_STEEL, 7, -2.2f))
                     .fireResistant().rarity(Rarity.EPIC)));
 
     public static final DeferredItem<FlamingDamascusSteelPickaxeItem> FLAMING_DAMASCUS_STEEL_PICKAXE = ITEMS.register("flaming_damascus_steel_pickaxe",

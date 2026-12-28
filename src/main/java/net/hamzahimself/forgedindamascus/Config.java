@@ -27,6 +27,7 @@ public class Config {
     public static final String CATEGORY_STAR_SWORD = "star_sword";
     public static ModConfigSpec.IntValue STAR_SWORD_MAX_SHOTS_BEFORE_COOLDOWN;
     public static ModConfigSpec.IntValue STAR_SWORD_COOLDOWN_TICKS;
+    public static ModConfigSpec.IntValue ENDER_SWORD_COOLDOWN_TICKS;
     public static ModConfigSpec.DoubleValue STAR_SWORD_ARROW_DAMAGE;
 
     public static final String CATEGORY_DYNAMITE = "dynamite";
@@ -52,6 +53,7 @@ public class Config {
         flamingSwordConfig();
         flamingPickaxeConfig();
         starSwordConfig();
+        enderSwordConfig();
         dynamiteConfig();
         explosiveSpearConfig();
         aquaticSpearConfig();
@@ -103,6 +105,16 @@ public class Config {
         FLAMING_PICKAXE_TOGGLE_COOLDOWN_TICKS = SERVER_BUILDER.translation(translation(CATEGORY_FLAMING_PICKAXE, "toggle_cooldown_ticks"))
                 .comment("Minimum ticks between toggling the smelting state, to prevent spam-clicking (20 ticks = 1 second)")
                 .defineInRange("toggle_cooldown_ticks", 30, 0, Integer.MAX_VALUE);
+        SERVER_BUILDER.pop();
+    }
+
+    private static void enderSwordConfig() {
+        SERVER_BUILDER.translation(translation("ender_sword", null))
+                .comment("Ender Damascus Sword settings")
+                .push("ender_sword");
+        ENDER_SWORD_COOLDOWN_TICKS = SERVER_BUILDER.translation(translation("ender_sword", "cooldown_ticks"))
+                .comment("Teleport cooldown, in ticks (20 ticks = 1 second)")
+                .defineInRange("cooldown_ticks", 160, 0, Integer.MAX_VALUE);
         SERVER_BUILDER.pop();
     }
 

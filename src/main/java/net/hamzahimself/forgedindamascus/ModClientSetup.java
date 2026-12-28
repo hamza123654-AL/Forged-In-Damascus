@@ -14,6 +14,8 @@ import net.hamzahimself.forgedindamascus.client.CokeKilnScreen;
 import net.hamzahimself.forgedindamascus.client.ForgeFurnaceScreen;
 import net.hamzahimself.forgedindamascus.menu.ModMenuTypes;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.hamzahimself.forgedindamascus.client.EnderTeleportClient;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
@@ -60,6 +62,12 @@ public class ModClientSetup {
         if (ModList.get().isLoaded("tconstruct")) {
             TinkersClient.registerBucketColors(event);
         }
+    }
+
+    @SubscribeEvent
+    public static void registerOverlays(RegisterGuiLayersEvent event) {
+        event.registerAboveAll(ResourceLocation.fromNamespaceAndPath(ForgedInDamascus.MOD_ID, "ender_blackout"),
+                EnderTeleportClient::renderBlackout);
     }
 
     @SubscribeEvent

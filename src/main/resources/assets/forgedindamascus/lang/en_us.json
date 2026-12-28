@@ -125,5 +125,9 @@
   "block.forgedindamascus.molten_cast_iron": "Molten Cast Iron",
   "item.forgedindamascus.molten_cast_iron_bucket": "Molten Cast Iron Bucket",
   "crop.forgedindamascus.cast_iron": "Cast Iron",
-  "crop.forgedindamascus.damascus_steel": "Damascus Steel"
+  "crop.forgedindamascus.damascus_steel": "Damascus Steel",
+  "item.forgedindamascus.ender_damascus_sword": "Ender Damascus Sword",
+  "tooltip.forgedindamascus.ender_sword": "§fRight Click §7to Aim, again to Teleport. §fSneak §7to Cancel",
+  "forgedindamascus.configuration.ender_sword": "Ender Damascus Sword",
+  "forgedindamascus.configuration.ender_sword.cooldown_ticks": "Cooldown (ticks)"
 }
