@@ -14,6 +14,8 @@ import net.hamzahimself.forgedindamascus.client.CokeKilnScreen;
 import net.hamzahimself.forgedindamascus.client.ForgeFurnaceScreen;
 import net.hamzahimself.forgedindamascus.menu.ModMenuTypes;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.hamzahimself.forgedindamascus.client.SwordHud;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.hamzahimself.forgedindamascus.client.EnderTeleportClient;
 import net.neoforged.fml.ModList;
@@ -66,6 +68,8 @@ public class ModClientSetup {
 
     @SubscribeEvent
     public static void registerOverlays(RegisterGuiLayersEvent event) {
+        event.registerAbove(VanillaGuiLayers.AIR_LEVEL,
+                ResourceLocation.fromNamespaceAndPath(ForgedInDamascus.MOD_ID, "sword_hud"), SwordHud::render);
         event.registerAboveAll(ResourceLocation.fromNamespaceAndPath(ForgedInDamascus.MOD_ID, "ender_blackout"),
                 EnderTeleportClient::renderBlackout);
     }
