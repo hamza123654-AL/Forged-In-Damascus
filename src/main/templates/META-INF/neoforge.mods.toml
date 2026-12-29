@@ -40,6 +40,8 @@ Uncover the old Damascus way of creating powerful steel
 '''
 
 # The mixin config
+[[mixins]]
+config="${mod_id}.mixins.json"
 
 # NeoForge dependency
 [[dependencies."${mod_id}"]]

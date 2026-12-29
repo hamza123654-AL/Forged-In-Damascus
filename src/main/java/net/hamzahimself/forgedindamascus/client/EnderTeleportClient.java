@@ -8,6 +8,7 @@ import net.hamzahimself.forgedindamascus.teleport.TeleportTargeting;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -33,6 +34,11 @@ public class EnderTeleportClient {
     private static final int SIDES = 24;
     private static final float RADIUS = 0.5F;
     private static final float HEIGHT = 1.5F;
+
+    private static final ResourceLocation SHELL_LID = ResourceLocation.fromNamespaceAndPath(
+            ForgedInDamascus.MOD_ID, "textures/gui/teleport/shulker_lid.png");
+    private static final ResourceLocation SHELL_BASE = ResourceLocation.fromNamespaceAndPath(
+            ForgedInDamascus.MOD_ID, "textures/gui/teleport/shulker_base.png");
 
     private static boolean aiming;
     // stops a held right click from confirming instantly
@@ -146,13 +152,29 @@ public class EnderTeleportClient {
                 .setNormal(pose, 0, 1, 0);
     }
 
-    // placeholder blackout, fades in and back out
-    public static void renderBlackout(GuiGraphics graphics, DeltaTracker delta) {
+    // shulker shell slams shut, then opens on the destination
+    public static void renderTransition(GuiGraphics graphics, DeltaTracker delta) {
         if (blackout <= 0) {
             return;
         }
         int total = EnderTeleportServer.DELAY_TICKS + FADE_TICKS;
-        float alpha = Math.min(1.0F, Math.min(total - blackout + 1, blackout) / (float) FADE_TICKS);
-        graphics.fill(0, 0, graphics.guiWidth(), graphics.guiHeight(), (int) (alpha * 255) << 24);
+        float partial = delta.getGameTimeDeltaPartialTick(false);
+        float closing = (total - blackout + partial) / FADE_TICKS;
+        float opening = (blackout - partial) / FADE_TICKS;
+        float closed = Mth.clamp(Math.min(closing, opening), 0.0F, 1.0F);
+
+        int width = graphics.guiWidth();
+        int height = graphics.guiHeight();
+        // one texture pixel, big enough to cover the whole screen
+        int pixel = Mth.ceil(Math.max(width, height) / 16.0F);
+        int left = (width - 16 * pixel) / 2;
+        int top = (height - 16 * pixel) / 2;
+        // the lid is 12 tall and overlaps the 8 tall base, like the real box
+        int lidY = top - (int) ((1.0F - closed) * (top + 12 * pixel));
+        int baseY = top + 8 * pixel + (int) ((1.0F - closed) * (height - top - 8 * pixel));
+
+        RenderSystem.enableBlend();
+        graphics.blit(SHELL_BASE, left, baseY, 16 * pixel, 8 * pixel, 0, 0, 16, 8, 16, 8);
+        graphics.blit(SHELL_LID, left, lidY, 16 * pixel, 12 * pixel, 0, 0, 16, 12, 16, 12);
     }
 }

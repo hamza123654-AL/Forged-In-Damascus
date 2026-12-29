@@ -28,6 +28,7 @@ public class Config {
     public static ModConfigSpec.IntValue STAR_SWORD_MAX_SHOTS_BEFORE_COOLDOWN;
     public static ModConfigSpec.IntValue STAR_SWORD_COOLDOWN_TICKS;
     public static ModConfigSpec.IntValue ENDER_SWORD_COOLDOWN_TICKS;
+    public static ModConfigSpec.IntValue ENDER_SWORD_RANGE;
     public static ModConfigSpec.DoubleValue STAR_SWORD_ARROW_DAMAGE;
 
     public static final String CATEGORY_DYNAMITE = "dynamite";
@@ -115,6 +116,9 @@ public class Config {
         ENDER_SWORD_COOLDOWN_TICKS = SERVER_BUILDER.translation(translation("ender_sword", "cooldown_ticks"))
                 .comment("Teleport cooldown, in ticks (20 ticks = 1 second)")
                 .defineInRange("cooldown_ticks", 160, 0, Integer.MAX_VALUE);
+        ENDER_SWORD_RANGE = SERVER_BUILDER.translation(translation("ender_sword", "range"))
+                .comment("Teleport range, in blocks")
+                .defineInRange("range", 16, 4, 64);
         SERVER_BUILDER.pop();
     }
 

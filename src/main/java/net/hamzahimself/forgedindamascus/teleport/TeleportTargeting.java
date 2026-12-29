@@ -1,5 +1,6 @@
 package net.hamzahimself.forgedindamascus.teleport;
 
+import net.hamzahimself.forgedindamascus.Config;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.Pose;
@@ -13,11 +14,15 @@ import net.minecraft.world.phys.Vec3;
 
 // shared so the client and server agree on what's valid
 public class TeleportTargeting {
-    public static final double RANGE = 16;
     private static final int MAX_DROP = 4;
 
+    // server config, synced to clients
+    public static int range() {
+        return Config.ENDER_SWORD_RANGE.get();
+    }
+
     public static Vec3 find(Player player) {
-        HitResult hit = player.pick(RANGE, 1.0F, false);
+        HitResult hit = player.pick(range(), 1.0F, false);
         BlockPos pos = BlockPos.containing(hit.getLocation());
         if (hit instanceof BlockHitResult block && block.getType() == HitResult.Type.BLOCK) {
             pos = block.getBlockPos().relative(block.getDirection());
@@ -60,7 +65,7 @@ public class TeleportTargeting {
     }
 
     public static boolean isValid(Player player, Vec3 target) {
-        return player.position().distanceTo(target) <= RANGE + 2
+        return player.position().distanceTo(target) <= range() + 2
                 && canStand(player, target)
                 && (canSee(player, target.add(0, 0.2, 0)) || canSee(player, target.add(0, 1.6, 0)));
     }

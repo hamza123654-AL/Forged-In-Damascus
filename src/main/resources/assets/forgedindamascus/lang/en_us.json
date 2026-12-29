@@ -129,5 +129,7 @@
   "item.forgedindamascus.ender_damascus_sword": "Ender Damascus Sword",
   "tooltip.forgedindamascus.ender_sword": "§fRight Click §7to Aim, again to Teleport. §fSneak §7to Cancel",
   "forgedindamascus.configuration.ender_sword": "Ender Damascus Sword",
-  "forgedindamascus.configuration.ender_sword.cooldown_ticks": "Cooldown (ticks)"
+  "forgedindamascus.configuration.ender_sword.cooldown_ticks": "Cooldown (ticks)",
+  "forgedindamascus.configuration.ender_sword.range": "Range (blocks)",
+  "message.forgedindamascus.cooldown": "§cAbility on cooldown: %ss"
 }
