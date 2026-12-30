@@ -7,7 +7,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.hamzahimself.forgedindamascus.ForgedInDamascus;
 import net.hamzahimself.forgedindamascus.blocks.ModBlocks;
 import net.hamzahimself.forgedindamascus.recipe.ForgeFurnaceRecipe;
-import net.hamzahimself.forgedindamascus.recipe.ModRecipes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.drawable.IDrawableStatic;

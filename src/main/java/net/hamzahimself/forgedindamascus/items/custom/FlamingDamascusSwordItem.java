@@ -92,9 +92,11 @@ public class FlamingDamascusSwordItem extends ModSwordItem {
                 level.getGameTime() + Config.FLAMING_SWORD_OVERHEAT_DURATION_TICKS.get());
 
         AttributeModifier damageBonus = new AttributeModifier(
-                OVERHEAT_DAMAGE_ID, Config.FLAMING_SWORD_OVERHEAT_DAMAGE_BONUS.get(), AttributeModifier.Operation.ADD_VALUE);
+                OVERHEAT_DAMAGE_ID,
+                Config.FLAMING_SWORD_OVERHEAT_DAMAGE_PERCENT.get() / 100.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         AttributeModifier speedBonus = new AttributeModifier(
-                OVERHEAT_SPEED_ID, Config.FLAMING_SWORD_OVERHEAT_SPEED_BONUS.get(), AttributeModifier.Operation.ADD_VALUE);
+                OVERHEAT_SPEED_ID,
+                Config.FLAMING_SWORD_OVERHEAT_SPEED_PERCENT.get() / 100.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
 
         ItemAttributeModifiers current = itemstack.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
         ItemAttributeModifiers overheated = current
@@ -121,6 +123,10 @@ public class FlamingDamascusSwordItem extends ModSwordItem {
     @Override
     public void appendHoverText(ItemStack itemStack, TooltipContext context, List<Component> lines, TooltipFlag tooltipFlag) {
         lines.add(Component.translatable("tooltip.forgedindamascus.flaming_sword"));
+        lines.add(Component.translatable("tooltip.forgedindamascus.flaming_sword.boost",
+                Config.orDefault(Config.FLAMING_SWORD_OVERHEAT_DAMAGE_PERCENT),
+                Config.orDefault(Config.FLAMING_SWORD_OVERHEAT_SPEED_PERCENT),
+                Config.orDefault(Config.FLAMING_SWORD_OVERHEAT_DURATION_TICKS) / 20));
         super.appendHoverText(itemStack, context, lines, tooltipFlag);
     }
 }

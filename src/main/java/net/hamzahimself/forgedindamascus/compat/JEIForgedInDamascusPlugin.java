@@ -11,8 +11,6 @@ import net.hamzahimself.forgedindamascus.client.ForgeFurnaceScreen;
 import net.hamzahimself.forgedindamascus.menu.CokeKilnMenu;
 import net.hamzahimself.forgedindamascus.menu.ForgeFurnaceMenu;
 import net.hamzahimself.forgedindamascus.menu.ModMenuTypes;
-import net.hamzahimself.forgedindamascus.recipe.CokeKilnRecipe;
-import net.hamzahimself.forgedindamascus.recipe.ForgeFurnaceRecipe;
 import net.hamzahimself.forgedindamascus.recipe.ModRecipes;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
@@ -24,7 +22,6 @@ import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
 
 import javax.annotation.Nonnull;
 

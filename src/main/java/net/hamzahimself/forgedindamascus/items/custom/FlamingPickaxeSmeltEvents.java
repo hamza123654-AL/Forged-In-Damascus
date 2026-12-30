@@ -1,7 +1,6 @@
 package net.hamzahimself.forgedindamascus.items.custom;
 
 import net.hamzahimself.forgedindamascus.ForgedInDamascus;
-import net.hamzahimself.forgedindamascus.items.custom.FlamingDamascusSteelPickaxeItem;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;

@@ -18,8 +18,8 @@ public class Config {
     public static final String CATEGORY_FLAMING_SWORD = "flaming_sword";
     public static ModConfigSpec.IntValue FLAMING_SWORD_OVERHEAT_DURATION_TICKS;
     public static ModConfigSpec.IntValue FLAMING_SWORD_COOLDOWN_TICKS;
-    public static ModConfigSpec.DoubleValue FLAMING_SWORD_OVERHEAT_DAMAGE_BONUS;
-    public static ModConfigSpec.DoubleValue FLAMING_SWORD_OVERHEAT_SPEED_BONUS;
+    public static ModConfigSpec.IntValue FLAMING_SWORD_OVERHEAT_DAMAGE_PERCENT;
+    public static ModConfigSpec.IntValue FLAMING_SWORD_OVERHEAT_SPEED_PERCENT;
 
     public static final String CATEGORY_FLAMING_PICKAXE = "flaming_pickaxe";
     public static ModConfigSpec.IntValue FLAMING_PICKAXE_TOGGLE_COOLDOWN_TICKS;
@@ -29,6 +29,17 @@ public class Config {
     public static ModConfigSpec.IntValue STAR_SWORD_COOLDOWN_TICKS;
     public static ModConfigSpec.IntValue ENDER_SWORD_COOLDOWN_TICKS;
     public static ModConfigSpec.IntValue ENDER_SWORD_RANGE;
+    public static ModConfigSpec.IntValue ENDER_SWORD_BOOST_PERCENT;
+    public static ModConfigSpec.IntValue ENDER_SWORD_BOOST_TICKS;
+
+    // tooltips can run before the server config loads
+    public static int orDefault(ModConfigSpec.IntValue value) {
+        try {
+            return value.get();
+        } catch (IllegalStateException e) {
+            return value.getDefault();
+        }
+    }
     public static ModConfigSpec.DoubleValue STAR_SWORD_ARROW_DAMAGE;
 
     public static final String CATEGORY_DYNAMITE = "dynamite";
@@ -89,13 +100,13 @@ public class Config {
                 .defineInRange("overheat_duration_ticks", 200, 1, Integer.MAX_VALUE);
         FLAMING_SWORD_COOLDOWN_TICKS = SERVER_BUILDER.translation(translation(CATEGORY_FLAMING_SWORD, "cooldown_ticks"))
                 .comment("How long the Flaming Damascus Sword is on cooldown after overheating ends, in ticks (20 ticks = 1 second)")
-                .defineInRange("cooldown_ticks", 6000, 0, Integer.MAX_VALUE);
-        FLAMING_SWORD_OVERHEAT_DAMAGE_BONUS = SERVER_BUILDER.translation(translation(CATEGORY_FLAMING_SWORD, "overheat_damage_bonus"))
-                .comment("Bonus attack damage granted while overheated")
-                .defineInRange("overheat_damage_bonus", 10.0, 0.0, 1000.0);
-        FLAMING_SWORD_OVERHEAT_SPEED_BONUS = SERVER_BUILDER.translation(translation(CATEGORY_FLAMING_SWORD, "overheat_speed_bonus"))
-                .comment("Bonus attack speed granted while overheated")
-                .defineInRange("overheat_speed_bonus", 0.7, -4.0, 4.0);
+                .defineInRange("cooldown_ticks", 3000, 0, Integer.MAX_VALUE);
+        FLAMING_SWORD_OVERHEAT_DAMAGE_PERCENT = SERVER_BUILDER.translation(translation(CATEGORY_FLAMING_SWORD, "overheat_damage_percent"))
+                .comment("Extra attack damage while overheated, in percent")
+                .defineInRange("overheat_damage_percent", 50, 0, 1000);
+        FLAMING_SWORD_OVERHEAT_SPEED_PERCENT = SERVER_BUILDER.translation(translation(CATEGORY_FLAMING_SWORD, "overheat_speed_percent"))
+                .comment("Extra attack speed while overheated, in percent")
+                .defineInRange("overheat_speed_percent", 25, 0, 500);
         SERVER_BUILDER.pop();
     }
 
@@ -115,10 +126,16 @@ public class Config {
                 .push("ender_sword");
         ENDER_SWORD_COOLDOWN_TICKS = SERVER_BUILDER.translation(translation("ender_sword", "cooldown_ticks"))
                 .comment("Teleport cooldown, in ticks (20 ticks = 1 second)")
-                .defineInRange("cooldown_ticks", 160, 0, Integer.MAX_VALUE);
+                .defineInRange("cooldown_ticks", 200, 0, Integer.MAX_VALUE);
         ENDER_SWORD_RANGE = SERVER_BUILDER.translation(translation("ender_sword", "range"))
                 .comment("Teleport range, in blocks")
                 .defineInRange("range", 16, 4, 64);
+        ENDER_SWORD_BOOST_PERCENT = SERVER_BUILDER.translation(translation("ender_sword", "boost_percent"))
+                .comment("Extra attack damage after teleporting, in percent")
+                .defineInRange("boost_percent", 10, 0, 1000);
+        ENDER_SWORD_BOOST_TICKS = SERVER_BUILDER.translation(translation("ender_sword", "boost_ticks"))
+                .comment("How long the boost lasts, in ticks (20 ticks = 1 second)")
+                .defineInRange("boost_ticks", 80, 0, 1200);
         SERVER_BUILDER.pop();
     }
 

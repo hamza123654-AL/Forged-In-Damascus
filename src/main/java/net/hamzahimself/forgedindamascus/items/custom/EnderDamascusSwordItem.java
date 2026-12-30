@@ -1,5 +1,6 @@
 package net.hamzahimself.forgedindamascus.items.custom;
 
+import net.hamzahimself.forgedindamascus.Config;
 import net.hamzahimself.forgedindamascus.client.EnderTeleportClient;
 import net.hamzahimself.forgedindamascus.items.ModSwordItem;
 import net.hamzahimself.forgedindamascus.tags.items.CommonItemTags;
@@ -42,6 +43,9 @@ public class EnderDamascusSwordItem extends ModSwordItem {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
         lines.add(Component.translatable("tooltip.forgedindamascus.ender_sword"));
+        lines.add(Component.translatable("tooltip.forgedindamascus.ender_sword.boost",
+                Config.orDefault(Config.ENDER_SWORD_BOOST_PERCENT),
+                Config.orDefault(Config.ENDER_SWORD_BOOST_TICKS) / 20.0F));
         super.appendHoverText(stack, context, lines, flag);
     }
 }
