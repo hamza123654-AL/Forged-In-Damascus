@@ -2,6 +2,9 @@
   "required": true,
   "package": "net.hamzahimself.forgedindamascus.mixin",
   "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "SilentGearConversionMixin"
+  ],
   "client": [
     "GuiGraphicsMixin"
   ],
