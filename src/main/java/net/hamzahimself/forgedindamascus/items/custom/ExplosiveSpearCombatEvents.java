@@ -52,7 +52,7 @@ public class ExplosiveSpearCombatEvents {
                 Config.EXPLOSIVE_SPEAR_MAX_EXPLOSION_POWER.get()
         );
 
-        BlastUtil.explode(serverLevel, target.position(), explosionPower,
+        BlastUtil.explode(serverLevel, target.position(), explosionPower, explosionPower * 2.0F,
                 Config.EXPLOSIVE_SPEAR_KNOCKBACK_STRENGTH.get(), player);
     }
 }

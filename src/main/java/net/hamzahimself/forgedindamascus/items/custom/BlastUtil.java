@@ -14,7 +14,7 @@ import javax.annotation.Nullable;
 public class BlastUtil {
 
     // only hurts living things, blocks and drops are left alone
-    public static void explode(ServerLevel level, Vec3 pos, float power, double knockback,
+    public static void explode(ServerLevel level, Vec3 pos, float power, float maxDamage, double knockback,
                                @Nullable LivingEntity attacker) {
         level.playSound(null, pos.x, pos.y, pos.z, SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS,
                 4.0F, (1.0F + (level.getRandom().nextFloat() - level.getRandom().nextFloat()) * 0.2F) * 0.7F);
@@ -38,7 +38,7 @@ public class BlastUtil {
             }
 
             float falloff = 1.0F - (float) (distance / power);
-            entity.hurt(explosionDamage, power * 2.0F * falloff);
+            entity.hurt(explosionDamage, maxDamage * falloff);
             entity.knockback(falloff * knockback, pos.x - entity.getX(), pos.z - entity.getZ());
         }
     }

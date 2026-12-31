@@ -76,7 +76,7 @@ public class StarLance extends Entity {
         }
     }
 
-    // blows up on a mob, a block, or when it runs out of time
+    // ends on a mob, a block, or when it runs out of time
     private boolean checkImpact(ServerLevel level, Vec3 motion) {
         Vec3 center = this.position().add(0.0, this.getBbHeight() / 2.0, 0.0);
         // first tick starts at the eyes so point blank shots still land
@@ -112,8 +112,12 @@ public class StarLance extends Entity {
     }
 
     private void explode(ServerLevel level, Vec3 pos) {
-        BlastUtil.explode(level, pos, this.blastPower,
-                Config.EXPLOSIVE_SPEAR_KNOCKBACK_STRENGTH.get(), this.owner);
+        // small lances just hit
+        if (getSize() >= Config.STAR_SWORD_EXPLOSION_MIN_SIZE.get()) {
+            float blastDamage = this.damage * Config.STAR_SWORD_EXPLOSION_DAMAGE_PERCENT.get() / 100.0F;
+            BlastUtil.explode(level, pos, this.blastPower, blastDamage,
+                    Config.EXPLOSIVE_SPEAR_KNOCKBACK_STRENGTH.get(), this.owner);
+        }
         this.discard();
     }
 

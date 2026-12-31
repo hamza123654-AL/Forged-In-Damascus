@@ -43,6 +43,8 @@ public class Config {
     public static ModConfigSpec.DoubleValue STAR_SWORD_LANCE_DAMAGE;
     public static ModConfigSpec.DoubleValue STAR_SWORD_LANCE_MAX_SIZE;
     public static ModConfigSpec.DoubleValue STAR_SWORD_LANCE_EXPLOSION_POWER;
+    public static ModConfigSpec.DoubleValue STAR_SWORD_EXPLOSION_MIN_SIZE;
+    public static ModConfigSpec.IntValue STAR_SWORD_EXPLOSION_DAMAGE_PERCENT;
 
     public static final String CATEGORY_DYNAMITE = "dynamite";
     public static ModConfigSpec.DoubleValue DYNAMITE_EXPLOSION_POWER;
@@ -150,7 +152,7 @@ public class Config {
                 .defineInRange("charge_ticks", 30, 1, 1200);
         STAR_SWORD_COOLDOWN_TICKS = SERVER_BUILDER.translation(translation(CATEGORY_STAR_SWORD, "cooldown_ticks"))
                 .comment("Cooldown after each Star Lance, in ticks (20 ticks = 1 second)")
-                .defineInRange("cooldown_ticks", 200, 0, Integer.MAX_VALUE);
+                .defineInRange("cooldown_ticks", 300, 0, Integer.MAX_VALUE);
         STAR_SWORD_LANCE_DAMAGE = SERVER_BUILDER.translation(translation(CATEGORY_STAR_SWORD, "lance_damage"))
                 .comment("Direct hit damage at full charge, scales down with charge")
                 .defineInRange("lance_damage", 60.0, 0.0, 1000.0);
@@ -158,8 +160,14 @@ public class Config {
                 .comment("Length of a fully charged lance, in blocks")
                 .defineInRange("lance_max_size", 4.0, 1.0, 6.0);
         STAR_SWORD_LANCE_EXPLOSION_POWER = SERVER_BUILDER.translation(translation(CATEGORY_STAR_SWORD, "lance_explosion_power"))
-                .comment("Explosion power at full charge, scales down with charge")
+                .comment("Explosion radius at full charge, scales down with charge")
                 .defineInRange("lance_explosion_power", 6.0, 0.0, 100.0);
+        STAR_SWORD_EXPLOSION_MIN_SIZE = SERVER_BUILDER.translation(translation(CATEGORY_STAR_SWORD, "explosion_min_size"))
+                .comment("Lances smaller than this don't explode")
+                .defineInRange("explosion_min_size", 3.0, 0.0, 6.0);
+        STAR_SWORD_EXPLOSION_DAMAGE_PERCENT = SERVER_BUILDER.translation(translation(CATEGORY_STAR_SWORD, "explosion_damage_percent"))
+                .comment("Explosion damage at its center, as a percent of the lance damage")
+                .defineInRange("explosion_damage_percent", 30, 0, 1000);
         SERVER_BUILDER.pop();
     }
 
