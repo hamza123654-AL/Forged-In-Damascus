@@ -25,7 +25,7 @@ public class Config {
     public static ModConfigSpec.IntValue FLAMING_PICKAXE_TOGGLE_COOLDOWN_TICKS;
 
     public static final String CATEGORY_STAR_SWORD = "star_sword";
-    public static ModConfigSpec.IntValue STAR_SWORD_MAX_SHOTS_BEFORE_COOLDOWN;
+    public static ModConfigSpec.IntValue STAR_SWORD_CHARGE_TICKS;
     public static ModConfigSpec.IntValue STAR_SWORD_COOLDOWN_TICKS;
     public static ModConfigSpec.IntValue ENDER_SWORD_COOLDOWN_TICKS;
     public static ModConfigSpec.IntValue ENDER_SWORD_RANGE;
@@ -40,7 +40,9 @@ public class Config {
             return value.getDefault();
         }
     }
-    public static ModConfigSpec.DoubleValue STAR_SWORD_ARROW_DAMAGE;
+    public static ModConfigSpec.DoubleValue STAR_SWORD_LANCE_DAMAGE;
+    public static ModConfigSpec.DoubleValue STAR_SWORD_LANCE_MAX_SIZE;
+    public static ModConfigSpec.DoubleValue STAR_SWORD_LANCE_EXPLOSION_POWER;
 
     public static final String CATEGORY_DYNAMITE = "dynamite";
     public static ModConfigSpec.DoubleValue DYNAMITE_EXPLOSION_POWER;
@@ -143,15 +145,21 @@ public class Config {
         SERVER_BUILDER.translation(translation(CATEGORY_STAR_SWORD, null))
                 .comment("Star Infused Damascus Sword settings")
                 .push(CATEGORY_STAR_SWORD);
-        STAR_SWORD_MAX_SHOTS_BEFORE_COOLDOWN = SERVER_BUILDER.translation(translation(CATEGORY_STAR_SWORD, "max_shots_before_cooldown"))
-                .comment("How many Star Projectiles can be fired before the sword goes on cooldown")
-                .defineInRange("max_shots_before_cooldown", 5, 1, Integer.MAX_VALUE);
+        STAR_SWORD_CHARGE_TICKS = SERVER_BUILDER.translation(translation(CATEGORY_STAR_SWORD, "charge_ticks"))
+                .comment("Ticks of holding right click for a full charge (20 ticks = 1 second)")
+                .defineInRange("charge_ticks", 30, 1, 1200);
         STAR_SWORD_COOLDOWN_TICKS = SERVER_BUILDER.translation(translation(CATEGORY_STAR_SWORD, "cooldown_ticks"))
-                .comment("How long the Star Sword is on cooldown after reaching max shots, in ticks (20 ticks = 1 second)")
+                .comment("Cooldown after each Star Lance, in ticks (20 ticks = 1 second)")
                 .defineInRange("cooldown_ticks", 200, 0, Integer.MAX_VALUE);
-        STAR_SWORD_ARROW_DAMAGE = SERVER_BUILDER.translation(translation(CATEGORY_STAR_SWORD, "arrow_damage"))
-                .comment("Base damage dealt by the Star Projectile fired from the Star Sword")
-                .defineInRange("arrow_damage", 8.0, 0.0, 1000.0);
+        STAR_SWORD_LANCE_DAMAGE = SERVER_BUILDER.translation(translation(CATEGORY_STAR_SWORD, "lance_damage"))
+                .comment("Direct hit damage at full charge, scales down with charge")
+                .defineInRange("lance_damage", 60.0, 0.0, 1000.0);
+        STAR_SWORD_LANCE_MAX_SIZE = SERVER_BUILDER.translation(translation(CATEGORY_STAR_SWORD, "lance_max_size"))
+                .comment("Length of a fully charged lance, in blocks")
+                .defineInRange("lance_max_size", 4.0, 1.0, 6.0);
+        STAR_SWORD_LANCE_EXPLOSION_POWER = SERVER_BUILDER.translation(translation(CATEGORY_STAR_SWORD, "lance_explosion_power"))
+                .comment("Explosion power at full charge, scales down with charge")
+                .defineInRange("lance_explosion_power", 6.0, 0.0, 100.0);
         SERVER_BUILDER.pop();
     }
 

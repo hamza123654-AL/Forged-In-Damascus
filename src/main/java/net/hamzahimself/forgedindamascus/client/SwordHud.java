@@ -5,6 +5,7 @@ import net.hamzahimself.forgedindamascus.Config;
 import net.hamzahimself.forgedindamascus.ForgedInDamascus;
 import net.hamzahimself.forgedindamascus.data.ModDataComponents;
 import net.hamzahimself.forgedindamascus.items.Moditems;
+import net.hamzahimself.forgedindamascus.items.custom.StarDamascusSwordItem;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -35,8 +36,10 @@ public class SwordHud {
         float ready = 1.0F - player.getCooldowns().getCooldownPercent(stack.getItem(), partial);
         boolean cooling = player.getCooldowns().isOnCooldown(stack.getItem());
         boolean overheated = stack.has(ModDataComponents.FLAMING_SWORD_OVERHEAT_TICKS.get());
+        boolean charging = player.isUsingItem() && player.getUseItem() == stack
+                && stack.is(Moditems.STAR_DAMASCUS_STEEL_SWORD.get());
         // hidden unless something is going on
-        if (!cooling && !overheated) {
+        if (!cooling && !overheated && !charging) {
             return false;
         }
         // bottom right corner
@@ -56,7 +59,9 @@ public class SwordHud {
                 blit(graphics, GAUGE_HOT, right - 34, bottom - 56, 34, 56, step(left) * 8 + fire, 88);
             }
         } else if (stack.is(Moditems.STAR_DAMASCUS_STEEL_SWORD.get())) {
-            blit(graphics, STAR, right - 61, bottom - 13, 61, 13, step(ready), 11);
+            // fills while charging, refills during cooldown
+            float fill = charging ? StarDamascusSwordItem.charge(player.getTicksUsingItem() + partial) : ready;
+            blit(graphics, STAR, right - 61, bottom - 13, 61, 13, step(fill), 11);
         } else if (stack.is(Moditems.ENDER_DAMASCUS_STEEL_SWORD.get())) {
             blit(graphics, SHULKER, right - 20, bottom - 35, 20, 35, step(ready), 11);
         } else {

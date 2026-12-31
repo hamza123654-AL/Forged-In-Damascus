@@ -13,6 +13,7 @@ public class ModDataComponents {
     public static final DeferredRegister<DataComponentType<?>> COMPONENTS =
             DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, ForgedInDamascus.MOD_ID);
 
+    // unused now, kept so old swords still load
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> STAR_SWORD_SHOTS =
             COMPONENTS.register("star_sword_shots", () -> DataComponentType.<Integer>builder()
                     .persistent(Codec.INT)

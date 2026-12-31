@@ -73,7 +73,7 @@
   "jei.forgedindamascus.coke_kiln": "Coke Kiln",
   "tooltip.forgedindamascus.coke_kiln": "§7Requires Heat source underneath to function",
   "tooltip.forgedindamascus.piggy_bank": "§7Can store up to 64 of any item",
-  "tooltip.forgedindamascus.stardamascussword": "§fRight Click §7To Shoot Star Arrows",
+  "tooltip.forgedindamascus.stardamascussword": "§fHold Right Click §7to charge a Star Lance",
   "tooltip.forgedindamascus.molotov": "§7Sets the area around it on Fire When Thrown",
   "tooltip.forgedindamascus.dynamite": "§7Explodes when thrown",
   "tooltip.forgedindamascus.flaming_sword": "§fRight Click §7to Overheat Increasing Damage and Attack Speed",
@@ -97,8 +97,10 @@
   "forgedindamascus.configuration.flaming_pickaxe": "Flaming Damascus Steel Pickaxe",
   "forgedindamascus.configuration.flaming_pickaxe.toggle_cooldown_ticks": "Toggle Cooldown (ticks)",
   "forgedindamascus.configuration.star_sword": "Star Infused Damascus Sword",
-  "forgedindamascus.configuration.star_sword.max_shots_before_cooldown": "Max Shots Before Cooldown",
-  "forgedindamascus.configuration.star_sword.arrow_damage": "Star Sword Arrow Damage",
+  "forgedindamascus.configuration.star_sword.charge_ticks": "Full Charge Time (ticks)",
+  "forgedindamascus.configuration.star_sword.lance_damage": "Star Lance Damage",
+  "forgedindamascus.configuration.star_sword.lance_max_size": "Star Lance Max Size",
+  "forgedindamascus.configuration.star_sword.lance_explosion_power": "Star Lance Explosion Power",
   "forgedindamascus.configuration.star_sword.cooldown_ticks": "Cooldown (ticks)",
   "forgedindamascus.configuration.dynamite": "Dynamite",
   "forgedindamascus.configuration.dynamite.explosion_power": "Explosion Power",
@@ -135,5 +137,6 @@
   "forgedindamascus.configuration.ender_sword.range": "Range (blocks)",
   "forgedindamascus.configuration.ender_sword.boost_percent": "Teleport Damage Boost (%)",
   "forgedindamascus.configuration.ender_sword.boost_ticks": "Boost Duration (ticks)",
-  "message.forgedindamascus.cooldown": "§cAbility on cooldown: %ss"
+  "message.forgedindamascus.cooldown": "§cAbility on cooldown: %ss",
+  "entity.forgedindamascus.star_lance": "Star Lance"
 }

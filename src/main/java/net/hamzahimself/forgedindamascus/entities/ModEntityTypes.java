@@ -12,15 +12,6 @@ public class ModEntityTypes {
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
             DeferredRegister.create(Registries.ENTITY_TYPE, ForgedInDamascus.MOD_ID);
 
-    public static final DeferredHolder<EntityType<?>, EntityType<StarProjectile>> STAR_PROJECTILE =
-            ENTITY_TYPES.register("star_projectile",
-                    () -> EntityType.Builder.<StarProjectile>of(StarProjectile::new, MobCategory.MISC)
-                            .sized(0.5F, 0.5F)
-                            .eyeHeight(0.13F)
-                            .clientTrackingRange(4)
-                            .updateInterval(20)
-                            .build("star_projectile"));
-
     public static final DeferredHolder<EntityType<?>, EntityType<MolotovCocktailEntity>> MOLOTOV_COCKTAIL =
             ENTITY_TYPES.register("molotov_cocktail",
                     () -> EntityType.Builder.<MolotovCocktailEntity>of(MolotovCocktailEntity::new, MobCategory.MISC)
@@ -47,6 +38,14 @@ public class ModEntityTypes {
                             .clientTrackingRange(4)
                             .updateInterval(10)
                             .build("sponge_ball"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<StarLance>> STAR_LANCE =
+            ENTITY_TYPES.register("star_lance",
+                    () -> EntityType.Builder.<StarLance>of(StarLance::new, MobCategory.MISC)
+                            .sized(0.5F, 0.5F)
+                            .clientTrackingRange(8)
+                            .updateInterval(10)
+                            .build("star_lance"));
 
     public static void register(IEventBus eventBus) {
         ENTITY_TYPES.register(eventBus);

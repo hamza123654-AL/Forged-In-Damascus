@@ -1,7 +1,8 @@
 package net.hamzahimself.forgedindamascus;
 
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
-import net.hamzahimself.forgedindamascus.client.entityrenders.StarProjectileRenderer;
+import net.hamzahimself.forgedindamascus.client.entityrenders.StarLanceModel;
+import net.hamzahimself.forgedindamascus.client.entityrenders.StarLanceRenderer;
 import net.hamzahimself.forgedindamascus.entities.ModEntityTypes;
 import net.hamzahimself.forgedindamascus.items.Moditems;
 import net.hamzahimself.forgedindamascus.items.custom.FlamingDamascusSwordItem;
@@ -33,10 +34,15 @@ public class ModClientSetup {
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(ModEntityTypes.STAR_PROJECTILE.get(), StarProjectileRenderer::new);
+        event.registerEntityRenderer(ModEntityTypes.STAR_LANCE.get(), StarLanceRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.MOLOTOV_COCKTAIL.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.DYNAMITE.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.SPONGE_BALL.get(), ThrownItemRenderer::new);
+    }
+
+    @SubscribeEvent
+    public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(StarLanceModel.LAYER, StarLanceModel::createLayer);
     }
 
     // swaps the item texture, see the overrides in models/item
