@@ -56,3 +56,41 @@ A Throwable Explosive
 * Sponge Ball:
 A Throwable Sponge
 ### A Lot of Fixes...
+
+# V1.4:
+
+## New Tools and Weapons:
+* Ender Damascus Sword:
+- Right click to aim, right click again to teleport, sneak to cancel
+- Deals +10% damage for a few seconds after teleporting
+* Ender Damascus Pickaxe:
+- Mined blocks go straight to your inventory
+- Right click to aim, right click again to throw a spectral pickaxe up to 32 blocks, it mines the block and brings it back
+- Sneak + right click cancels or recalls it
+- The thrown pickaxe uses your pickaxe's enchantments
+
+## Reworks and Balance:
+* Star Infused Sword:
+- The five star arrows are replaced by the Star Lance: hold right click to charge, release to shoot
+- A full charge deals 60 damage, and size and damage scale with the charge
+- Lances of size 3 or more explode without breaking blocks or destroying items
+* Flaming Damascus Sword:
+- Overheating now gives +50% attack damage and +25% attack speed
+- Fixed the sword not working properly with Better Combat
+* Changed the recipes of the Ender Cube and Sponge Ball, among others
+* Molotov Cocktail and Dynamite recipes now give 8
+* Smithing Template chance raised from 5% to 15%
+
+## HUD and Config:
+* Added progress bars for the sword abilities
+* Added /forgedindamascus config to open the config screen
+
+## Mod Compatibility:
+* Tinkers' Construct (NeoTinkers): Damascus Steel and Cast Iron materials and molten fluids
+* Silent Gear: Damascus Steel and Cast Iron materials,
+* Mystical Agriculture: added seeds
+
+## Textures and Fixes:
+* Redrew the Flaming and Destructive Pickaxe textures
+* Reworked some other textures
+* Various bug fixes
