@@ -63,7 +63,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.PICKAXES)
                 .add(Moditems.DAMASCUS_STEEL_PICKAXE.get())
                 .add(Moditems.FLAMING_DAMASCUS_STEEL_PICKAXE.get())
-                .add(Moditems.DESTRUCTIVE_DAMASCUS_STEEL_PICKAXE.get());
+                .add(Moditems.DESTRUCTIVE_DAMASCUS_STEEL_PICKAXE.get())
+                .add(Moditems.ENDER_DAMASCUS_STEEL_PICKAXE.get());
         tag(ItemTags.AXES)
                 .add(Moditems.DAMASCUS_STEEL_AXE.get())
                 .add(Moditems.DAMASCUS_STEEL_MATTOCK.get());
@@ -93,6 +94,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(Moditems.DAMASCUS_STEEL_PICKAXE.get())
                 .add(Moditems.FLAMING_DAMASCUS_STEEL_PICKAXE.get())
                 .add(Moditems.DESTRUCTIVE_DAMASCUS_STEEL_PICKAXE.get())
+                .add(Moditems.ENDER_DAMASCUS_STEEL_PICKAXE.get())
                 .add(Moditems.DAMASCUS_STEEL_AXE.get())
                 .add(Moditems.DAMASCUS_STEEL_MATTOCK.get());
 
@@ -103,6 +105,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 .add(Moditems.DAMASCUS_STEEL_PICKAXE.get())
                 .add(Moditems.FLAMING_DAMASCUS_STEEL_PICKAXE.get())
                 .add(Moditems.DESTRUCTIVE_DAMASCUS_STEEL_PICKAXE.get())
+                .add(Moditems.ENDER_DAMASCUS_STEEL_PICKAXE.get())
                 .add(Moditems.DAMASCUS_STEEL_AXE.get())
                 .add(Moditems.DAMASCUS_STEEL_MATTOCK.get())
                 .add(Moditems.DAMASCUS_STEEL_SWORD.get())

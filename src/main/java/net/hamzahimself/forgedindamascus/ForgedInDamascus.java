@@ -1,6 +1,7 @@
 package net.hamzahimself.forgedindamascus;
 
 import net.neoforged.fml.ModList;
+import net.hamzahimself.forgedindamascus.items.custom.EnderPickaxeEvents;
 import net.hamzahimself.forgedindamascus.teleport.TeleportPayload;
 import net.hamzahimself.forgedindamascus.compat.tinkers.TinkersFluids;
 import net.hamzahimself.forgedindamascus.items.ModSpears;
@@ -43,5 +44,6 @@ public class ForgedInDamascus {
         ModLootTableModifiers.register(modEventBus);
         Config.register(modContainer);
         modEventBus.addListener(TeleportPayload::register);
+        modEventBus.addListener(EnderPickaxeEvents::register);
     }
 }

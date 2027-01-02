@@ -16,6 +16,7 @@ import net.hamzahimself.forgedindamascus.items.custom.FlamingDamascusSteelPickax
 import net.hamzahimself.forgedindamascus.items.custom.DestructiveDamascusSteelPickaxeItem;
 import net.hamzahimself.forgedindamascus.items.custom.DamascusSteelMattockItem;
 import net.hamzahimself.forgedindamascus.ForgedInDamascus;
+import net.hamzahimself.forgedindamascus.items.custom.EnderDamascusSteelPickaxeItem;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.*;
 import net.neoforged.bus.api.IEventBus;
@@ -128,6 +129,11 @@ public class Moditems {
     public static final DeferredItem<DestructiveDamascusSteelPickaxeItem> DESTRUCTIVE_DAMASCUS_STEEL_PICKAXE = ITEMS.register("destructive_damascus_steel_pickaxe",
             () -> new DestructiveDamascusSteelPickaxeItem(ModToolTiers.EARTH_DAMASCUS_STEEL, new Item.Properties()
                     .attributes(PickaxeItem.createAttributes(ModToolTiers.EARTH_DAMASCUS_STEEL, -2.0f, -2.8f))
+                    .fireResistant().rarity(Rarity.EPIC)));
+
+    public static final DeferredItem<EnderDamascusSteelPickaxeItem> ENDER_DAMASCUS_STEEL_PICKAXE = ITEMS.register("ender_damascus_steel_pickaxe",
+            () -> new EnderDamascusSteelPickaxeItem(ModToolTiers.ENDER_DAMASCUS_STEEL, new Item.Properties()
+                    .attributes(PickaxeItem.createAttributes(ModToolTiers.ENDER_DAMASCUS_STEEL, -2.0f, -2.8f))
                     .fireResistant().rarity(Rarity.EPIC)));
 
     public static final DeferredItem<DamascusSteelMattockItem> DAMASCUS_STEEL_MATTOCK = ITEMS.register("damascus_steel_mattock",

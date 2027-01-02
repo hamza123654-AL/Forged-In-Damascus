@@ -47,6 +47,15 @@ public class ModEntityTypes {
                             .updateInterval(10)
                             .build("star_lance"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<SpectralPickaxe>> SPECTRAL_PICKAXE =
+            ENTITY_TYPES.register("spectral_pickaxe",
+                    () -> EntityType.Builder.<SpectralPickaxe>of(SpectralPickaxe::new, MobCategory.MISC)
+                            .sized(0.5F, 0.5F)
+                            .noSave()
+                            .clientTrackingRange(8)
+                            .updateInterval(20)
+                            .build("spectral_pickaxe"));
+
     public static void register(IEventBus eventBus) {
         ENTITY_TYPES.register(eventBus);
     }

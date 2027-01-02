@@ -45,6 +45,7 @@ public class ModCreativeModeTabs {
                         }
                         output.accept(Moditems.FLAMING_DAMASCUS_STEEL_PICKAXE);
                         output.accept(Moditems.DESTRUCTIVE_DAMASCUS_STEEL_PICKAXE);
+                        output.accept(Moditems.ENDER_DAMASCUS_STEEL_PICKAXE);
                         output.accept(Moditems.DAMASCUS_STEEL_UPGRADE_TEMPLATE);
                         output.accept(Moditems.DAMASCUS_STEEL_HELMET);
                         output.accept(Moditems.DAMASCUS_STEEL_CHESTPLATE);

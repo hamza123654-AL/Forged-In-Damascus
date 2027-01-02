@@ -29,6 +29,8 @@ public class Config {
     public static ModConfigSpec.IntValue STAR_SWORD_COOLDOWN_TICKS;
     public static ModConfigSpec.IntValue ENDER_SWORD_COOLDOWN_TICKS;
     public static ModConfigSpec.IntValue ENDER_SWORD_RANGE;
+    public static ModConfigSpec.IntValue ENDER_PICKAXE_RANGE;
+    public static ModConfigSpec.DoubleValue ENDER_PICKAXE_SPEED;
     public static ModConfigSpec.IntValue ENDER_SWORD_BOOST_PERCENT;
     public static ModConfigSpec.IntValue ENDER_SWORD_BOOST_TICKS;
 
@@ -70,6 +72,7 @@ public class Config {
         flamingPickaxeConfig();
         starSwordConfig();
         enderSwordConfig();
+        enderPickaxeConfig();
         dynamiteConfig();
         explosiveSpearConfig();
         aquaticSpearConfig();
@@ -140,6 +143,17 @@ public class Config {
         ENDER_SWORD_BOOST_TICKS = SERVER_BUILDER.translation(translation("ender_sword", "boost_ticks"))
                 .comment("How long the boost lasts, in ticks (20 ticks = 1 second)")
                 .defineInRange("boost_ticks", 80, 0, 1200);
+        SERVER_BUILDER.pop();
+    }
+
+    private static void enderPickaxeConfig() {
+        SERVER_BUILDER.translation(translation("ender_pickaxe", null)).push("ender_pickaxe");
+        ENDER_PICKAXE_RANGE = SERVER_BUILDER.translation(translation("ender_pickaxe", "range"))
+                .comment("Spectral pickaxe range, in blocks")
+                .defineInRange("range", 32, 4, 64);
+        ENDER_PICKAXE_SPEED = SERVER_BUILDER.translation(translation("ender_pickaxe", "speed"))
+                .comment("Spectral pickaxe flight speed, in blocks per tick")
+                .defineInRange("speed", 1.2, 0.1, 5.0);
         SERVER_BUILDER.pop();
     }
 

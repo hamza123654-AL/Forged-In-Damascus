@@ -3,6 +3,7 @@ package net.hamzahimself.forgedindamascus;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.hamzahimself.forgedindamascus.client.entityrenders.StarLanceModel;
 import net.hamzahimself.forgedindamascus.client.entityrenders.StarLanceRenderer;
+import net.hamzahimself.forgedindamascus.client.entityrenders.SpectralPickaxeRenderer;
 import net.hamzahimself.forgedindamascus.entities.ModEntityTypes;
 import net.hamzahimself.forgedindamascus.items.Moditems;
 import net.hamzahimself.forgedindamascus.items.custom.FlamingDamascusSwordItem;
@@ -35,6 +36,7 @@ public class ModClientSetup {
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntityTypes.STAR_LANCE.get(), StarLanceRenderer::new);
+        event.registerEntityRenderer(ModEntityTypes.SPECTRAL_PICKAXE.get(), SpectralPickaxeRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.MOLOTOV_COCKTAIL.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.DYNAMITE.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(ModEntityTypes.SPONGE_BALL.get(), ThrownItemRenderer::new);
